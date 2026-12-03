@@ -1,212 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - StarUnitiii</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6c5ce7;
-            --secondary: #a29bfe;
-            --bg-color: #0f172a;
-            --card-bg: rgba(30, 41, 59, 0.75);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.1);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Privacy Policy · StarUnitiii</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.7;
-            color: var(--text-main);
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-            margin: 0;
-            padding: 40px 20px;
-            min-height: 100vh;
-        }
+    :root {
+      --primary: #6c5ce7;
+      --primary-light: #a29bfe;
+      --bg-deep: #0f172a;
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      --card-bg: rgba(30, 41, 59, 0.78);
+      --text-main: #f8fafc;
+      --text-soft: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border-light: rgba(255, 255, 255, 0.1);
+      --warn-bg: rgba(239, 68, 68, 0.12);
+      --warn-border: rgba(239, 68, 68, 0.4);
+      --radius-card: 20px;
+      --radius-box: 14px;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
 
-        .header-logo {
-            display: block;
-            margin: 0 auto 30px auto;
-            width: 120px;
-            height: 120px;
-            border-radius: 24px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            object-fit: cover;
-        }
+    html {
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-        .header-logo:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(108, 92, 231, 0.4);
-        }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text-main);
+      background: var(--bg-gradient);
+      margin: 0;
+      padding: 24px 16px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        .container {
-            max-width: 850px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 45px 50px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
+    /* ----- MAIN CARD CONTAINER (responsive) ----- */
+    .container {
+      width: 100%;
+      max-width: 850px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 48px 52px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      transition: padding 0.2s;
+    }
 
-        h1 {
-            font-size: 2.3em;
-            font-weight: 700;
-            text-align: center;
-            margin-top: 0;
-            margin-bottom: 10px;
-            background: linear-gradient(to right, #fff, #a29bfe);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    /* ----- LOGO (not used in this doc but kept for reference) ----- */
+    .header-logo {
+      display: block;
+      margin: 0 auto 30px auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      object-fit: cover;
+    }
 
-        .last-updated {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9em;
-            margin-bottom: 35px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 20px;
-        }
+    .header-logo:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(108, 92, 231, 0.4);
+    }
 
-        h2 {
-            font-size: 1.35em;
-            color: var(--secondary);
-            margin-top: 32px;
-            margin-bottom: 12px;
-            font-weight: 600;
-        }
+    /* ----- TYPOGRAPHY & SPACING ----- */
+    h1 {
+      font-size: clamp(1.9rem, 7vw, 2.5rem);
+      font-weight: 700;
+      text-align: center;
+      margin: 0 0 8px 0;
+      background: linear-gradient(to right, #fff, #a29bfe);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      word-break: break-word;
+    }
 
-        p, li {
-            color: #cbd5e1;
-            font-size: 0.98em;
-            margin-bottom: 12px;
-        }
+    .last-updated {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0 0 28px 0;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 20px;
+      letter-spacing: 0.2px;
+    }
 
-        ul {
-            padding-left: 22px;
-            margin-bottom: 18px;
-        }
+    h2 {
+      font-size: clamp(1.2rem, 5vw, 1.4rem);
+      color: var(--primary-light);
+      margin: 2rem 0 0.6rem 0;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 6px;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
 
-        .disclaimer-box {
-            background: rgba(239, 68, 68, 0.12);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            border-radius: 12px;
-            padding: 18px 22px;
-            margin: 24px 0;
-        }
+    p, li {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 0.75rem;
+      word-break: break-word;
+    }
 
-        .disclaimer-box p {
-            color: #fecaca;
-            margin: 0;
-        }
+    ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.2rem;
+      list-style-type: disc;
+    }
 
-        .footer {
-            text-align: center;
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 0.85em;
-        }
+    li {
+      margin-bottom: 0.45rem;
+    }
 
-        @media (max-width: 640px) {
-            .container {
-                padding: 28px 22px;
-            }
-            h1 {
-                font-size: 1.8em;
-            }
-        }
-    </style>
+    strong {
+      color: #f1f5f9;
+      font-weight: 600;
+    }
+
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: #c7d2fe;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      word-break: break-word;
+      white-space: nowrap;
+    }
+
+    /* ----- DISCLAIMER / WARNING BOX ----- */
+    .disclaimer-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-box);
+      padding: 20px 22px;
+      margin: 24px 0;
+      transition: padding 0.2s;
+    }
+
+    .disclaimer-box p {
+      margin: 0;
+      color: #fecaca;
+      font-size: 0.98rem;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.2px;
+    }
+
+    /* ----- RESPONSIVE FIXES (no horizontal overflow) ----- */
+    img, video, iframe, svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ----- MOBILE BREAKPOINTS ----- */
+    @media (max-width: 720px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .container {
+        padding: 30px 20px;
+        border-radius: 16px;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+
+      h2 {
+        font-size: 1.25rem;
+        margin-top: 1.7rem;
+      }
+
+      p, li {
+        font-size: 0.95rem;
+      }
+
+      .disclaimer-box {
+        padding: 16px 18px;
+      }
+
+      ul {
+        padding-left: 1.2rem;
+      }
+
+      code {
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      .header-logo {
+        width: 90px;
+        height: 90px;
+        border-radius: 18px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 12px 8px;
+      }
+
+      .container {
+        padding: 22px 16px;
+        border-radius: 14px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      h2 {
+        font-size: 1.15rem;
+      }
+
+      .disclaimer-box {
+        padding: 14px 16px;
+      }
+
+      ul {
+        padding-left: 1.1rem;
+      }
+
+      .header-logo {
+        width: 70px;
+        height: 70px;
+        border-radius: 14px;
+      }
+    }
+
+    /* ----- EXTRA SAFETY: prevent any horizontal overflow ----- */
+    .container,
+    .disclaimer-box,
+    p,
+    li,
+    h1,
+    h2,
+    h3 {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+  </style>
 </head>
-
 <body>
-    <div class="container">
-        <h1>Privacy Policy</h1>
-        <div class="last-updated">Last Updated: December 3, 2026 &bull; StarUnitiii</div>
+  <div class="container">
+    <h1>Privacy Policy</h1>
+    <div class="last-updated">Last Updated: December 3, 2026 · StarUnitiii</div>
 
-        <p>
-            Welcome to <strong>StarUnitiii</strong> ("App", "Platform"). This Privacy Policy explains how information is collected,
-            used, stored, and shared when you access or use the StarUnitiii mobile application, website, and related services.
-            By creating an account or using the App, you agree to the practices described in this Privacy Policy.
-        </p>
+    <p>
+      Welcome to <strong>StarUnitiii</strong> ("App", "Platform"). This Privacy Policy explains how information is collected,
+      used, stored, and shared when you access or use the StarUnitiii mobile application, website, and related services.
+      By creating an account or using the App, you agree to the practices described in this Privacy Policy.
+    </p>
 
-        <div class="disclaimer-box">
-            <p>
-                <strong>IMPORTANT NOTICE — USER ASSUMES ALL RISK:</strong> Your use of StarUnitiii is strictly at your own sole risk.
-                The App Owner and the Company are <strong>not responsible or liable</strong> for any problems, data loss, privacy breaches,
-                unauthorized access, third-party actions, or any issues that have occurred in the App in the <strong>past, present, or future</strong>.
-            </p>
-        </div>
-
-        <h2>1. Information We Collect</h2>
-        <ul>
-            <li><strong>Account &amp; Profile Information:</strong> Name, username, email address, phone number, password (hashed), profile photo/avatar, bio, language, gender, age group, and role (User, Creator, Candidate, Employer, or Admin).</li>
-            <li><strong>Creator &amp; Channel Information:</strong> Channel name, channel logo, category, uploaded Home Videos, Trends, Posters, hashtags, descriptions, and analytics/view counts.</li>
-            <li><strong>Social &amp; Friends Data:</strong> Friend requests sent and received, accepted friends list, followed channels (including platform-mandated/force-followed channels), likes, comments, and shared posts.</li>
-            <li><strong>Direct Messages &amp; Shared Media:</strong> Messages and posts shared directly with friends. Messages are automatically deleted <strong>30 days after being viewed</strong> to conserve storage, though no guarantee is made against user-side screenshots or external copies.</li>
-            <li><strong>Jobs, Casting, Films &amp; Promotions Data:</strong> Job applications, resumes/details submitted through the Job Portal, Casting Page entries, Films listings, Ticket Booking inquiries, Discount Code usage, and Free Mobile Recharge requests.</li>
-            <li><strong>Device &amp; Technical Information:</strong> Device model, operating system, IP address, app version, crash logs, push notification tokens (Firebase Cloud Messaging), and local preferences (such as custom Home circle order).</li>
-        </ul>
-
-        <h2>2. How We Use Your Information</h2>
-        <ul>
-            <li>To create, authenticate, and manage your account and profile.</li>
-            <li>To display Home Videos, Trends, Posters, Films, Casting Pages, and Search results (including numeric casting search and people/channel search).</li>
-            <li>To enable social features including Friend Requests, Make New Friends discovery, Direct Messaging, and Profile Sharing links.</li>
-            <li>To process Creator uploads, view-boost rewards, Job Portal applications, Hot Content events, and Free Mobile Recharge requests.</li>
-            <li>To deliver push notifications, maintenance alerts, and app update notices.</li>
-            <li>To display advertisements (including Google AdMob) and measure ad performance.</li>
-        </ul>
-
-        <h2>3. Sharing &amp; Visibility of Information</h2>
-        <ul>
-            <li><strong>Public Content:</strong> Your public profile, channel, Home Videos, Trends, Posters, comments, and likes may be visible to other users of the App.</li>
-            <li><strong>Profile Sharing Links:</strong> When you use the Share Profile button, a public link is generated so others can open your profile in the App or be redirected to the Google Play Store.</li>
-            <li><strong>Third-Party Services:</strong> We use third-party infrastructure such as cloud storage, media streaming/CDN, push notification services (Firebase), and advertising networks (Google AdMob). These third parties operate under their own privacy policies.</li>
-            <li><strong>External Links:</strong> The App may contain links to external websites (such as User Manual, About, Video Compressor tools, Film links, Ticket Booking, or Job links). We do not control and are not responsible for the privacy practices or content of any external site.</li>
-        </ul>
-
-        <h2>4. Data Retention &amp; Deletion</h2>
-        <ul>
-            <li><strong>Direct Messages:</strong> Viewed direct share messages are scheduled for automatic deletion <strong>30 days</strong> after being viewed.</li>
-            <li><strong>Account Deletion:</strong> You may request account deletion from Settings. Once deleted, your account data is removed from active systems, subject to technical backups or legal requirements.</li>
-            <li><strong>No Guarantee of Permanence or Recovery:</strong> We do not guarantee that any data, media, or messages will be preserved or recoverable.</li>
-        </ul>
-
-        <h2>5. Security &amp; Zero-Liability Disclaimer</h2>
-        <p>
-            While we take reasonable technical measures to operate the App, no digital platform is 100% secure.
-            <strong>All risks associated with using StarUnitiii—including data exposure, account compromise, technical failures,
-            server downtime, or interactions with other users—rest solely on the User.</strong>
-            The App Owner and the Company are not responsible for any problems, losses, or incidents that happened in the past or may happen in the future.
-        </p>
-
-        <h2>6. Children's Privacy</h2>
-        <p>
-            StarUnitiii is not intended for children under the age required by applicable law without parental consent.
-            Users are solely responsible for ensuring they meet the minimum age requirement in their jurisdiction.
-        </p>
-
-        <h2>7. Changes to This Policy</h2>
-        <p>
-            We may update this Privacy Policy at any time without prior individual notice. Continued use of the App after changes are posted constitutes acceptance of the updated Privacy Policy.
-        </p>
-
-        <div class="footer">
-            &copy; 2026 StarUnitiii. All rights reserved.
-        </div>
+    <!-- Prominent risk disclaimer -->
+    <div class="disclaimer-box">
+      <p>
+        <strong>IMPORTANT NOTICE — USER ASSUMES ALL RISK:</strong> Your use of StarUnitiii is strictly at your own sole risk.
+        The App Owner and the Company are <strong>not responsible or liable</strong> for any problems, data loss, privacy breaches,
+        unauthorized access, third-party actions, or any issues that have occurred in the App in the <strong>past, present, or future</strong>.
+      </p>
     </div>
-</body>
 
+    <!-- Section 1 -->
+    <h2>1. Information We Collect</h2>
+    <ul>
+      <li><strong>Account &amp; Profile Information:</strong> Name, username, email address, phone number, password (hashed), profile photo/avatar, bio, language, gender, age group, and role (User, Creator, Candidate, Employer, or Admin).</li>
+      <li><strong>Creator &amp; Channel Information:</strong> Channel name, channel logo, category, uploaded Home Videos, Trends, Posters, hashtags, descriptions, and analytics/view counts.</li>
+      <li><strong>Social &amp; Friends Data:</strong> Friend requests sent and received, accepted friends list, followed channels (including platform-mandated/force-followed channels), likes, comments, and shared posts.</li>
+      <li><strong>Direct Messages &amp; Shared Media:</strong> Messages and posts shared directly with friends. Messages are automatically deleted <strong>30 days after being viewed</strong> to conserve storage, though no guarantee is made against user-side screenshots or external copies.</li>
+      <li><strong>Jobs, Casting, Films &amp; Promotions Data:</strong> Job applications, resumes/details submitted through the Job Portal, Casting Page entries, Films listings, Ticket Booking inquiries, Discount Code usage, and Free Mobile Recharge requests.</li>
+      <li><strong>Device &amp; Technical Information:</strong> Device model, operating system, IP address, app version, crash logs, push notification tokens (Firebase Cloud Messaging), and local preferences (such as custom Home circle order).</li>
+    </ul>
+
+    <!-- Section 2 -->
+    <h2>2. How We Use Your Information</h2>
+    <ul>
+      <li>To create, authenticate, and manage your account and profile.</li>
+      <li>To display Home Videos, Trends, Posters, Films, Casting Pages, and Search results (including numeric casting search and people/channel search).</li>
+      <li>To enable social features including Friend Requests, Make New Friends discovery, Direct Messaging, and Profile Sharing links.</li>
+      <li>To process Creator uploads, view-boost rewards, Job Portal applications, Hot Content events, and Free Mobile Recharge requests.</li>
+      <li>To deliver push notifications, maintenance alerts, and app update notices.</li>
+      <li>To display advertisements (including Google AdMob) and measure ad performance.</li>
+    </ul>
+
+    <!-- Section 3 -->
+    <h2>3. Sharing &amp; Visibility of Information</h2>
+    <ul>
+      <li><strong>Public Content:</strong> Your public profile, channel, Home Videos, Trends, Posters, comments, and likes may be visible to other users of the App.</li>
+      <li><strong>Profile Sharing Links:</strong> When you use the Share Profile button, a public link is generated so others can open your profile in the App or be redirected to the Google Play Store.</li>
+      <li><strong>Third-Party Services:</strong> We use third-party infrastructure such as cloud storage, media streaming/CDN, push notification services (Firebase), and advertising networks (Google AdMob). These third parties operate under their own privacy policies.</li>
+      <li><strong>External Links:</strong> The App may contain links to external websites (such as User Manual, About, Video Compressor tools, Film links, Ticket Booking, or Job links). We do not control and are not responsible for the privacy practices or content of any external site.</li>
+    </ul>
+
+    <!-- Section 4 -->
+    <h2>4. Data Retention &amp; Deletion</h2>
+    <ul>
+      <li><strong>Direct Messages:</strong> Viewed direct share messages are scheduled for automatic deletion <strong>30 days</strong> after being viewed.</li>
+      <li><strong>Account Deletion:</strong> You may request account deletion from Settings. Once deleted, your account data is removed from active systems, subject to technical backups or legal requirements.</li>
+      <li><strong>No Guarantee of Permanence or Recovery:</strong> We do not guarantee that any data, media, or messages will be preserved or recoverable.</li>
+    </ul>
+
+    <!-- Section 5 -->
+    <h2>5. Security &amp; Zero-Liability Disclaimer</h2>
+    <p>
+      While we take reasonable technical measures to operate the App, no digital platform is 100% secure.
+      <strong>All risks associated with using StarUnitiii—including data exposure, account compromise, technical failures,
+      server downtime, or interactions with other users—rest solely on the User.</strong>
+      The App Owner and the Company are not responsible for any problems, losses, or incidents that happened in the past or may happen in the future.
+    </p>
+
+    <!-- Section 6 -->
+    <h2>6. Children's Privacy</h2>
+    <p>
+      StarUnitiii is not intended for children under the age required by applicable law without parental consent.
+      Users are solely responsible for ensuring they meet the minimum age requirement in their jurisdiction.
+    </p>
+
+    <!-- Section 7 -->
+    <h2>7. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy at any time without prior individual notice. Continued use of the App after changes are posted constitutes acceptance of the updated Privacy Policy.
+    </p>
+
+    <!-- Footer -->
+    <div class="footer">
+      &copy; 2026 StarUnitiii. All rights reserved.
+    </div>
+  </div>
+</body>
 </html>
