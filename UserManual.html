@@ -1,438 +1,605 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Complete User Manual - StarUnitiii</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6c5ce7;
-            --secondary: #a29bfe;
-            --bg-color: #0f172a;
-            --card-bg: rgba(30, 41, 59, 0.78);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.1);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Complete User Manual · StarUnitiii</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.75;
-            color: var(--text-main);
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-            margin: 0;
-            padding: 40px 20px;
-            min-height: 100vh;
-        }
+    html {
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 50px 56px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      color: #e2e8f0;
+      background: #000000;
+      margin: 0;
+      padding: 32px 20px;
+      min-height: 100vh;
+    }
 
-        h1 {
-            font-size: 2.5em;
-            font-weight: 700;
-            text-align: center;
-            margin-top: 0;
-            margin-bottom: 10px;
-            background: linear-gradient(to right, #fff, #a29bfe);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    /* ----- PLAIN CONTAINER (no background box) ----- */
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      background: transparent;
+      padding: 0;
+      border: none;
+      box-shadow: none;
+    }
 
-        .subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.95em;
-            margin-bottom: 35px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 20px;
-        }
+    /* ----- TYPOGRAPHY & SPACING ----- */
+    h1 {
+      font-size: clamp(1.9rem, 7vw, 2.5rem);
+      font-weight: 700;
+      text-align: left;
+      margin: 0 0 6px 0;
+      color: #f8fafc;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      word-break: break-word;
+    }
 
-        .toc {
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px 28px;
-            margin-bottom: 36px;
-        }
+    .subtitle {
+      text-align: left;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      margin: 0 0 36px 0;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 18px;
+      letter-spacing: 0.3px;
+      font-weight: 400;
+    }
 
-        .toc h2 {
-            margin-top: 0;
-            font-size: 1.2em;
-        }
+    h2 {
+      font-size: clamp(1.2rem, 5vw, 1.45rem);
+      color: #a29bfe;
+      margin: 2.2rem 0 0.6rem 0;
+      font-weight: 600;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 6px;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
 
-        .toc ol {
-            columns: 2;
-            column-gap: 28px;
-            padding-left: 20px;
-            margin: 0;
-        }
+    h3 {
+      font-size: 1.05rem;
+      color: #e2e8f0;
+      margin: 1.5rem 0 0.4rem 0;
+      font-weight: 600;
+      line-height: 1.4;
+    }
 
-        .toc li {
-            font-size: 0.92em;
-            margin-bottom: 6px;
-        }
+    p, li {
+      color: #cbd5e1;
+      font-size: 0.97rem;
+      margin-bottom: 0.7rem;
+      word-break: break-word;
+    }
 
-        h2 {
-            font-size: 1.45em;
-            color: var(--secondary);
-            margin-top: 42px;
-            margin-bottom: 14px;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-        }
+    ul, ol {
+      padding-left: 1.4rem;
+      margin-bottom: 1rem;
+    }
 
-        h3 {
-            font-size: 1.12em;
-            color: #e2e8f0;
-            margin-top: 22px;
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
+    li {
+      margin-bottom: 0.35rem;
+    }
 
-        p, li {
-            color: #cbd5e1;
-            font-size: 0.98em;
-            margin-bottom: 11px;
-        }
+    strong {
+      color: #f1f5f9;
+      font-weight: 600;
+    }
 
-        ul, ol {
-            padding-left: 24px;
-            margin-bottom: 18px;
-        }
+    code {
+      background: #1e293b;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+      color: #c7d2fe;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      word-break: break-word;
+      white-space: nowrap;
+    }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 18px 0 26px 0;
-            font-size: 0.92em;
-        }
+    /* ----- TABLE OF CONTENTS (flat, no box) ----- */
+    .toc {
+      background: transparent;
+      border: none;
+      border-left: 3px solid #6c5ce7;
+      border-radius: 0;
+      padding: 0 0 0 18px;
+      margin: 0 0 36px 0;
+    }
 
-        th, td {
-            border: 1px solid var(--border);
-            padding: 12px 14px;
-            text-align: left;
-            color: #cbd5e1;
-        }
+    .toc h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
+      border-bottom: none;
+      padding-bottom: 0;
+      color: #a29bfe;
+    }
 
-        th {
-            background: rgba(108, 92, 231, 0.2);
-            color: #fff;
-            font-weight: 600;
-        }
+    .toc ol {
+      columns: 2;
+      column-gap: 28px;
+      padding-left: 20px;
+      margin: 10px 0 0 0;
+    }
 
-        .tip-box {
-            background: rgba(108, 92, 231, 0.14);
-            border: 1px solid rgba(162, 155, 254, 0.35);
-            border-radius: 12px;
-            padding: 16px 20px;
-            margin: 18px 0;
-        }
+    .toc li {
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      color: #94a3b8;
+      break-inside: avoid;
+    }
 
-        .tip-box p {
-            margin: 0;
-            color: #e0e7ff;
-            font-size: 0.95em;
-        }
+    /* ----- TABLES (responsive, no overflow) ----- */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 18px 0 26px 0;
+    }
 
-        .warn-box {
-            background: rgba(239, 68, 68, 0.12);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            border-radius: 12px;
-            padding: 16px 20px;
-            margin: 18px 0;
-        }
+    table {
+      width: 100%;
+      min-width: 480px; /* ensures columns don't squash too much */
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      table-layout: auto;
+    }
 
-        .warn-box p {
-            margin: 0;
-            color: #fecaca;
-            font-size: 0.95em;
-        }
+    th, td {
+      border: 1px solid #1e293b;
+      padding: 10px 12px;
+      text-align: left;
+      color: #cbd5e1;
+      vertical-align: top;
+      word-break: break-word;
+    }
 
-        .footer {
-            text-align: center;
-            margin-top: 48px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 0.85em;
-        }
+    th {
+      background: #0f172a;
+      color: #f1f5f9;
+      font-weight: 600;
+      white-space: nowrap;
+    }
 
-        @media (max-width: 720px) {
-            .container {
-                padding: 28px 20px;
-            }
-            .toc ol {
-                columns: 1;
-            }
-            h1 {
-                font-size: 1.9em;
-            }
-        }
-    </style>
+    /* small screens: still scrollable but font slightly smaller */
+    @media (max-width: 500px) {
+      th, td {
+        padding: 8px 10px;
+        font-size: 0.83rem;
+      }
+      table {
+        min-width: 440px;
+      }
+    }
+
+    /* ----- TIP & WARNING BOXES (flat, minimal) ----- */
+    .tip-box {
+      background: #111111;
+      border-left: 3px solid #6c5ce7;
+      padding: 16px 18px;
+      margin: 20px 0;
+    }
+
+    .tip-box p {
+      margin: 0;
+      color: #e0e7ff;
+      font-size: 0.95rem;
+    }
+
+    .warn-box {
+      background: #111111;
+      border-left: 3px solid #ef4444;
+      padding: 16px 18px;
+      margin: 20px 0;
+    }
+
+    .warn-box p {
+      margin: 0;
+      color: #fecaca;
+      font-size: 0.95rem;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      text-align: left;
+      margin-top: 2.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #1e293b;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      letter-spacing: 0.2px;
+    }
+
+    /* ----- RESPONSIVE FIXES ----- */
+    img, video, iframe, svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ----- MOBILE BREAKPOINTS ----- */
+    @media (max-width: 720px) {
+      body {
+        padding: 22px 16px;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+
+      h2 {
+        font-size: 1.25rem;
+        margin-top: 1.8rem;
+      }
+
+      h3 {
+        font-size: 1.02rem;
+      }
+
+      p, li {
+        font-size: 0.94rem;
+      }
+
+      ul, ol {
+        padding-left: 1.2rem;
+      }
+
+      code {
+        white-space: normal;
+        word-break: break-word;
+      }
+
+      .toc ol {
+        columns: 1;
+      }
+
+      .tip-box,
+      .warn-box {
+        padding: 14px 16px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      h2 {
+        font-size: 1.15rem;
+      }
+
+      p, li {
+        font-size: 0.9rem;
+      }
+
+      ul, ol {
+        padding-left: 1.1rem;
+      }
+    }
+
+    /* ensure nothing overflows the viewport */
+    .container,
+    .tip-box,
+    .warn-box,
+    p,
+    li,
+    h1,
+    h2,
+    h3,
+    td,
+    th {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+  </style>
 </head>
-
 <body>
-    <div class="container">
-        <h1>StarUnitiii Complete User Manual</h1>
-        <div class="subtitle">Comprehensive Step-by-Step Guide for Users, Viewers, Candidates, Employers &amp; Content Creators</div>
+  <div class="container">
+    <h1>StarUnitiii Complete User Manual</h1>
+    <div class="subtitle">Comprehensive Step-by-Step Guide for Users, Viewers, Candidates, Employers &amp; Content Creators</div>
 
-        <div class="toc">
-            <h2>Table of Contents</h2>
-            <ol>
-                <li>Introduction &amp; Platform Overview</li>
-                <li>Installation, Permissions &amp; First Launch</li>
-                <li>Account Registration, Sign In &amp; Password Recovery</li>
-                <li>Navigation Architecture (Bottom Tabs &amp; Headers)</li>
-                <li>Home Screen &amp; Top Feature Circles (Complete Breakdown)</li>
-                <li>Reordering Top Circles on the Home Page</li>
-                <li>The Films Circle &amp; Full-Screen Film Search</li>
-                <li>Job Portal, Candidates &amp; Employers</li>
-                <li>Ticket Booking, Discount Codes &amp; Offline Promotions</li>
-                <li>Hot Content Events &amp; Star Creators</li>
-                <li>Search Page, People, Channels &amp; Numeric Casting Search</li>
-                <li>Trends (Short-Form Vertical Video Feed)</li>
-                <li>Post Interactions (Likes, Comments, Follow, Share)</li>
-                <li>Share to Friends (Full-Screen Animated Flow) &amp; 30-Day Auto-Delete</li>
-                <li>Friends Hub (Make New Friends &amp; Friend Requests)</li>
-                <li>Profile Page &amp; Share Profile Deep-Linking</li>
-                <li>Creator Dashboard &amp; Quick Actions</li>
-                <li>Uploading Home Videos, Posters &amp; Trends</li>
-                <li>Post Settings, Analytics &amp; View Boosting</li>
-                <li>Free Mobile Recharge Program</li>
-                <li>Settings, User Manual, About &amp; Legal</li>
-                <li>Troubleshooting, Performance &amp; FAQ</li>
-            </ol>
-        </div>
-
-        <h2>1. Introduction &amp; Platform Overview</h2>
-        <p>
-            <strong>StarUnitiii</strong> is a unified mobile entertainment, talent discovery, social networking, and career-opportunity platform.
-            It is engineered to serve multiple types of users seamlessly within a single application:
-        </p>
-        <ul>
-            <li><strong>General Users &amp; Viewers:</strong> Watch long-form <em>Home Videos</em>, swipe through vertical <em>Trends</em>, browse visual <em>Posters</em>, explore <em>Films</em>, connect with friends, and discover channels.</li>
-            <li><strong>Content Creators:</strong> Build a branded channel, upload Home Videos, Posters, and Trends, track view analytics, boost post views, participate in Hot Content events, and apply for Free Mobile Recharge rewards.</li>
-            <li><strong>Talent &amp; Audition Seekers:</strong> Browse admin-curated <em>Casting Pages</em>, filter by language, gender, and age group, and search casting posts directly by their serial number.</li>
-            <li><strong>Job Seekers &amp; Employers:</strong> Access the integrated <em>Job Portal</em> to browse openings, submit applications, or post recruitment roles.</li>
-        </ul>
-
-        <h2>2. Installation, Permissions &amp; First Launch</h2>
-        <h3>2.1 Supported Platforms</h3>
-        <p>StarUnitiii is available on Android (Google Play Store: <code>com.starunitiii</code>) and iOS.</p>
-        <h3>2.2 Required Device Permissions</h3>
-        <table>
-            <tr><th>Permission</th><th>Purpose</th><th>When Requested</th></tr>
-            <tr><td>Camera &amp; Microphone</td><td>Recording videos or taking profile/poster photos</td><td>When uploading media</td></tr>
-            <tr><td>Photo &amp; Video Library</td><td>Selecting existing videos and images to upload</td><td>When picking media in Creator Studio</td></tr>
-            <tr><td>Notifications</td><td>Receiving likes, comments, friend requests, and platform alerts</td><td>On first sign-in or in Settings</td></tr>
-            <tr><td>Internet / Network</td><td>Streaming videos, loading feeds, and syncing messages</td><td>Always required</td></tr>
-        </table>
-
-        <h2>3. Account Registration, Sign In &amp; Password Recovery</h2>
-        <h3>3.1 Creating a New Account (Sign Up)</h3>
-        <ol>
-            <li>Open the app and tap <strong>Sign Up</strong>.</li>
-            <li>Enter your <strong>Full Name</strong>, unique <strong>Username</strong>, valid <strong>Email Address</strong>, and a strong <strong>Password</strong>.</li>
-            <li>Optionally select your preferred language, gender, or profile photo.</li>
-            <li>Tap <strong>Create Account</strong>. Your account is provisioned immediately and you are signed in.</li>
-        </ol>
-        <h3>3.2 Signing In</h3>
-        <ol>
-            <li>Enter your registered email or username and password on the <strong>Sign In</strong> screen.</li>
-            <li>Tap <strong>Sign In</strong>. Your session token is stored securely on your device.</li>
-        </ol>
-
-        <h2>4. Navigation Architecture (Bottom Tabs &amp; Headers)</h2>
-        <p>The main app interface is organized around a persistent bottom navigation bar and contextual top headers:</p>
-        <ul>
-            <li><strong>Home Tab:</strong> Displays the top feature circles, followed channels, and the main Home feed (Home Videos &amp; Posters).</li>
-            <li><strong>Trends Tab:</strong> Full-screen vertical video feed for fast-paced Trends content.</li>
-            <li><strong>Channels / Community Tab:</strong> Browse channels, following lists, and community updates.</li>
-            <li><strong>Messages Tab:</strong> View your inbox of direct conversations and shared posts with friends.</li>
-            <li><strong>Profile Tab:</strong> View your profile, liked/saved posts, Share Profile button, and Settings.</li>
-        </ul>
-        <p>At the top of the Home screen, you will also find:</p>
-        <ul>
-            <li><strong>Search Icon:</strong> Opens the Search Overlay &amp; Casting Grid.</li>
-            <li><strong>Friends Icon (beside Notifications):</strong> Opens the Friends Hub (Make New Friends &amp; Friend Requests).</li>
-            <li><strong>Notifications Bell:</strong> Opens your recent activity and platform announcements.</li>
-        </ul>
-
-        <h2>5. Home Screen &amp; Top Feature Circles (Complete Breakdown)</h2>
-        <p>The horizontal scrollable bar at the top of the Home screen contains:</p>
-        <table>
-            <tr><th>Circle Name</th><th>Audience</th><th>What It Does</th></tr>
-            <tr><td><strong>You</strong></td><td>All Users</td><td>Opens your personal Profile screen. Long-press to preview your avatar.</td></tr>
-            <tr><td><strong>Hot Content</strong></td><td>Creators Only</td><td>Opens the Hot Content events &amp; creator competition portal.</td></tr>
-            <tr><td><strong>Job</strong></td><td>All Users</td><td>Opens the Job Portal for candidates and employers.</td></tr>
-            <tr><td><strong>Tickets Booking</strong></td><td>All Users</td><td>Opens ticket booking services (when enabled by administration).</td></tr>
-            <tr><td><strong>Film</strong></td><td>All Users</td><td>Opens the full-screen Films directory with search &amp; keyword chips.</td></tr>
-            <tr><td><strong>Offline Promotion</strong></td><td>Creators Only</td><td>Browse and request offline promotional slots.</td></tr>
-            <tr><td><strong>Star Creator</strong></td><td>All Users</td><td>View featured Star Creators on the platform.</td></tr>
-            <tr><td><strong>Followed Channels</strong></td><td>All Users</td><td>Quickly jump to any channel you follow or that is platform-featured.</td></tr>
-        </table>
-
-        <h2>6. Reordering Top Circles on the Home Page</h2>
-        <p>You can customize the exact order of the feature circles at the top of your Home screen:</p>
-        <ol>
-            <li><strong>Long-press</strong> any feature circle (such as <em>Job</em>, <em>Film</em>, or <em>Star Creator</em>) in the top horizontal bar.</li>
-            <li>The <strong>Reorder Circles</strong> modal will open, listing all available feature circles.</li>
-            <li>Tap the <strong>▲ (Up)</strong> or <strong>▼ (Down)</strong> button next to any circle to move it earlier or later in the bar.</li>
-            <li>Tap <strong>Reset</strong> at any time to restore the default order, or tap <strong>Done</strong> to save.</li>
-            <li>Your custom order is saved locally on your device and persists across app restarts.</li>
-        </ol>
-
-        <h2>7. The Films Circle &amp; Full-Screen Film Search</h2>
-        <ol>
-            <li>Tap the <strong>Film</strong> circle at the top of the Home screen.</li>
-            <li>The Films directory opens in <strong>full-screen mode</strong>, displaying active short films and premieres.</li>
-            <li>Use the <strong>Search bar</strong> at the top to type any film title, description keyword, genre, or language.</li>
-            <li>Tap any of the <strong>Matching Keyword Chips</strong> displayed below the search bar to instantly filter by that keyword.</li>
-            <li>Tap <strong>Watch Film / Open Link</strong> on any film card to view it.</li>
-            <li>Tap the refresh icon to reload the latest films, or tap <strong>X</strong> to close.</li>
-        </ol>
-
-        <h2>8. Job Portal, Candidates &amp; Employers</h2>
-        <ul>
-            <li><strong>For Candidates:</strong> Browse active job listings, view role requirements, and submit applications directly from the Job Portal.</li>
-            <li><strong>For Employers:</strong> Post new job openings, review candidate applications, and manage recruitment status.</li>
-        </ul>
-
-        <h2>9. Ticket Booking, Discount Codes &amp; Offline Promotions</h2>
-        <ul>
-            <li><strong>Ticket Booking:</strong> When enabled, browse available events or services and submit booking requests.</li>
-            <li><strong>Discount Codes:</strong> View active promotional discount codes provided by the platform.</li>
-            <li><strong>Offline Promotions:</strong> Creators can view offline promotion packages and tap <strong>Request Offline Slot</strong> to apply.</li>
-        </ul>
-
-        <h2>10. Hot Content Events &amp; Star Creators</h2>
-        <ul>
-            <li><strong>Hot Content:</strong> Creators can browse active Hot Content events, submit entries, and view event results.</li>
-            <li><strong>Star Creators:</strong> View curated Star Creators recognized on StarUnitiii.</li>
-        </ul>
-
-        <h2>11. Search Page, People, Channels &amp; Numeric Casting Search</h2>
-        <h3>11.1 Searching People &amp; Channels</h3>
-        <ol>
-            <li>Tap the <strong>Search</strong> icon on the Home screen.</li>
-            <li>Type a name, username, channel name, or keyword.</li>
-            <li>Instant suggestions appear grouped under <strong>CHANNELS</strong> and <strong>PEOPLE</strong>. Tap any result to open that channel or user profile.</li>
-        </ol>
-        <h3>11.2 Searching Casting Posts by Number</h3>
-        <ol>
-            <li>Before typing, the Search screen displays the <strong>Casting Grid</strong>, where every casting post has a serial number badge (<code>1</code>, <code>2</code>, <code>3</code>, etc.).</li>
-            <li>Type a casting number (for example, <code>1</code> or <code>#1</code>) into the search bar.</li>
-            <li>A dedicated <strong>CASTING</strong> suggestion card appears alongside Channels and People. Tap it to open that exact casting post immediately.</li>
-            <li>If you press Search/Submit with a number, only that specific casting post is displayed in the results list.</li>
-        </ol>
-        <h3>11.3 Casting Filters</h3>
-        <p>Use the filter pills above the Casting Grid to filter by <strong>Creative/Casting Page</strong>, <strong>Language</strong>, <strong>Gender</strong>, and <strong>Age Group</strong> (when an Artist casting page is selected).</p>
-
-        <h2>12. Trends (Short-Form Vertical Video Feed)</h2>
-        <p>
-            The <strong>Trends</strong> tab delivers vertical, full-screen short videos. Swipe up or down to move between videos,
-            tap to pause/play, and use the side action buttons to like, comment, or share to friends.
-        </p>
-
-        <h2>13. Post Interactions (Likes, Comments, Follow, Share)</h2>
-        <ul>
-            <li><strong>Like:</strong> Tap the heart icon on any Home Video, Poster, or Trends video.</li>
-            <li><strong>Comments:</strong> If enabled by the creator, tap the comment icon to read and post text comments.</li>
-            <li><strong>Follow / Following:</strong> Tap <strong>Follow</strong> on a channel card to subscribe to their updates. Note: Platform-mandated <em>force-followed</em> channels automatically hide the Follow/Following button because they are permanently followed.</li>
-        </ul>
-
-        <h2>14. Share to Friends (Full-Screen Animated Flow) &amp; 30-Day Auto-Delete</h2>
-        <ol>
-            <li>Tap the <strong>Share</strong> icon on any post.</li>
-            <li>The <strong>Share to Friends</strong> screen opens in <strong>full-screen</strong> with a smooth scale-and-fade animation.</li>
-            <li>Use the search bar to filter your accepted friends by name or username.</li>
-            <li>Tap <strong>Send</strong> next to a friend. The post is delivered to their chat, a confirmation toast appears, and the Share to Friends screen <strong>automatically closes</strong>.</li>
-        </ol>
-        <div class="warn-box">
-            <p><strong>30-Day Auto-Delete Policy:</strong> All direct messages and shared posts in chats are automatically deleted <strong>30 days after being viewed</strong> to conserve storage.</p>
-        </div>
-
-        <h2>15. Friends Hub (Make New Friends &amp; Friend Requests)</h2>
-        <p>Tap the <strong>Friends</strong> icon (located beside the Notifications bell) to open the Friends Hub with two compartments:</p>
-        <ul>
-            <li><strong>Make new friends:</strong> Automatically lists all users on the platform when opened. Type any name or username in the search bar to filter the people list and tap a user to view their profile and send a friend request.</li>
-            <li><strong>Friend request:</strong> Lists all incoming friend requests. Tap <strong>Confirm</strong> to accept or <strong>Delete</strong> to decline.</li>
-        </ul>
-
-        <h2>16. Profile Page &amp; Share Profile Deep-Linking</h2>
-        <ul>
-            <li><strong>Profile Overview:</strong> View your avatar, bio, followers/following counts, and your liked or saved posts.</li>
-            <li><strong>Share Profile Button:</strong> Located beside the <strong>Settings</strong> button at the top-right of your Profile. Tapping <strong>Share</strong> opens your device's share sheet (WhatsApp, Email, SMS, etc.) with a public link (<code>https://api.unitiii.com/share/profile/&lt;your-id&gt;</code>).</li>
-            <li><strong>How Deep-Linking Works:</strong> When someone taps your shared link on WhatsApp or another app, it automatically opens StarUnitiii directly to your profile page. If StarUnitiii is not installed on their phone, it automatically redirects them to the Google Play Store.</li>
-        </ul>
-
-        <h2>17. Creator Dashboard &amp; Quick Actions</h2>
-        <p>From the Creator Dashboard, you can monitor your channel performance and access Quick Actions:</p>
-        <ul>
-            <li><strong>Home Video:</strong> Launch the video uploader pre-set for Home Videos.</li>
-            <li><strong>Poster:</strong> Launch the image/multi-image poster uploader.</li>
-            <li><strong>Trends:</strong> Launch the video uploader pre-set for Trends.</li>
-        </ul>
-
-        <h2>18. Uploading Home Videos, Posters &amp; Trends</h2>
-        <ol>
-            <li>Select <strong>Home Video</strong>, <strong>Poster</strong>, or <strong>Trends</strong> from Quick Actions.</li>
-            <li>Pick your video or image(s) from your device gallery.</li>
-            <li>Enter a clear <strong>Title</strong>, <strong>Description</strong>, and optional <strong>Hashtags</strong>.</li>
-            <li>If uploading a video, choose <strong>Home Video</strong> or <strong>Trends</strong> in the Video Type dropdown.</li>
-            <li>Configure <strong>Post Settings</strong> (such as <em>Allow Text Comments</em>).</li>
-            <li>Tap <strong>Publish</strong> and wait for the upload and processing to complete.</li>
-        </ol>
-
-        <h2>19. Post Settings, Analytics &amp; View Boosting</h2>
-        <ul>
-            <li><strong>Manage Posts:</strong> Edit title, description, hashtags, or comment settings, or delete a post.</li>
-            <li><strong>Analytics:</strong> Filter your posts by <em>All</em>, <em>Videos</em>, <em>Posters</em>, or <em>Trends</em> to inspect views and engagement.</li>
-            <li><strong>Boost Views:</strong> Watch a rewarded advertisement to add bonus views to your selected post.</li>
-        </ul>
-
-        <h2>20. Free Mobile Recharge Program</h2>
-        <p>
-            Creators who meet platform eligibility criteria can submit a Free Mobile Recharge request from the Creator Dashboard.
-            Track your application status (Pending, Approved, Rejected) directly in-app.
-        </p>
-
-        <h2>21. Settings, User Manual, About &amp; Legal</h2>
-        <p>Open <strong>Settings</strong> from your Profile page to access:</p>
-        <ul>
-            <li><strong>User Manual &amp; About (Top Section):</strong> Opens this User Manual or the About StarUnitiii page in the in-app browser.</li>
-            <li><strong>Account:</strong> Manage profile details, password, and account deletion.</li>
-            <li><strong>Notifications:</strong> Toggle push notifications for likes, comments, followers, jobs, and announcements.</li>
-            <li><strong>Legal:</strong> View the Privacy Policy and Terms &amp; Conditions.</li>
-        </ul>
-
-        <h2>22. Troubleshooting, Performance &amp; FAQ</h2>
-        <ul>
-            <li><strong>Video won't upload:</strong> Ensure you have a stable internet connection and that the file size is within limits (use the Video Compressor link if prompted).</li>
-            <li><strong>Shared link opens Play Store instead of App:</strong> Ensure StarUnitiii is installed and updated to the latest version.</li>
-            <li><strong>Messages disappeared:</strong> Viewed direct messages are automatically deleted after 30 days.</li>
-        </ul>
-
-        <div class="footer">
-            &copy; 2026 StarUnitiii. All rights reserved.
-        </div>
+    <!-- Table of Contents (flat) -->
+    <div class="toc">
+      <h2>Table of Contents</h2>
+      <ol>
+        <li>Introduction &amp; Platform Overview</li>
+        <li>Installation, Permissions &amp; First Launch</li>
+        <li>Account Registration, Sign In &amp; Password Recovery</li>
+        <li>Navigation Architecture (Bottom Tabs &amp; Headers)</li>
+        <li>Home Screen &amp; Top Feature Circles (Complete Breakdown)</li>
+        <li>Reordering Top Circles on the Home Page</li>
+        <li>The Films Circle &amp; Full-Screen Film Search</li>
+        <li>Job Portal, Candidates &amp; Employers</li>
+        <li>Ticket Booking, Discount Codes &amp; Offline Promotions</li>
+        <li>Hot Content Events &amp; Star Creators</li>
+        <li>Search Page, People, Channels &amp; Numeric Casting Search</li>
+        <li>Trends (Short-Form Vertical Video Feed)</li>
+        <li>Post Interactions (Likes, Comments, Follow, Share)</li>
+        <li>Share to Friends (Full-Screen Animated Flow) &amp; 30-Day Auto-Delete</li>
+        <li>Friends Hub (Make New Friends &amp; Friend Requests)</li>
+        <li>Profile Page &amp; Share Profile Deep-Linking</li>
+        <li>Creator Dashboard &amp; Quick Actions</li>
+        <li>Uploading Home Videos, Posters &amp; Trends</li>
+        <li>Post Settings, Analytics &amp; View Boosting</li>
+        <li>Free Mobile Recharge Program</li>
+        <li>Settings, User Manual, About &amp; Legal</li>
+        <li>Troubleshooting, Performance &amp; FAQ</li>
+      </ol>
     </div>
-</body>
 
+    <!-- 1. Introduction -->
+    <h2>1. Introduction &amp; Platform Overview</h2>
+    <p>
+      <strong>StarUnitiii</strong> is a unified mobile entertainment, talent discovery, social networking, and career-opportunity platform.
+      It is engineered to serve multiple types of users seamlessly within a single application:
+    </p>
+    <ul>
+      <li><strong>General Users &amp; Viewers:</strong> Watch long-form <em>Home Videos</em>, swipe through vertical <em>Trends</em>, browse visual <em>Posters</em>, explore <em>Films</em>, connect with friends, and discover channels.</li>
+      <li><strong>Content Creators:</strong> Build a branded channel, upload Home Videos, Posters, and Trends, track view analytics, boost post views, participate in Hot Content events, and apply for Free Mobile Recharge rewards.</li>
+      <li><strong>Talent &amp; Audition Seekers:</strong> Browse admin-curated <em>Casting Pages</em>, filter by language, gender, and age group, and search casting posts directly by their serial number.</li>
+      <li><strong>Job Seekers &amp; Employers:</strong> Access the integrated <em>Job Portal</em> to browse openings, submit applications, or post recruitment roles.</li>
+    </ul>
+
+    <!-- 2. Installation -->
+    <h2>2. Installation, Permissions &amp; First Launch</h2>
+    <h3>2.1 Supported Platforms</h3>
+    <p>StarUnitiii is available on Android (Google Play Store: <code>com.starunitiii</code>) and iOS.</p>
+    <h3>2.2 Required Device Permissions</h3>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr><th>Permission</th><th>Purpose</th><th>When Requested</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Camera &amp; Microphone</td><td>Recording videos or taking profile/poster photos</td><td>When uploading media</td></tr>
+          <tr><td>Photo &amp; Video Library</td><td>Selecting existing videos and images to upload</td><td>When picking media in Creator Studio</td></tr>
+          <tr><td>Notifications</td><td>Receiving likes, comments, friend requests, and platform alerts</td><td>On first sign-in or in Settings</td></tr>
+          <tr><td>Internet / Network</td><td>Streaming videos, loading feeds, and syncing messages</td><td>Always required</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. Account -->
+    <h2>3. Account Registration, Sign In &amp; Password Recovery</h2>
+    <h3>3.1 Creating a New Account (Sign Up)</h3>
+    <ol>
+      <li>Open the app and tap <strong>Sign Up</strong>.</li>
+      <li>Enter your <strong>Full Name</strong>, unique <strong>Username</strong>, valid <strong>Email Address</strong>, and a strong <strong>Password</strong>.</li>
+      <li>Optionally select your preferred language, gender, or profile photo.</li>
+      <li>Tap <strong>Create Account</strong>. Your account is provisioned immediately and you are signed in.</li>
+    </ol>
+    <h3>3.2 Signing In</h3>
+    <ol>
+      <li>Enter your registered email or username and password on the <strong>Sign In</strong> screen.</li>
+      <li>Tap <strong>Sign In</strong>. Your session token is stored securely on your device.</li>
+    </ol>
+
+    <!-- 4. Navigation -->
+    <h2>4. Navigation Architecture (Bottom Tabs &amp; Headers)</h2>
+    <p>The main app interface is organized around a persistent bottom navigation bar and contextual top headers:</p>
+    <ul>
+      <li><strong>Home Tab:</strong> Displays the top feature circles, followed channels, and the main Home feed (Home Videos &amp; Posters).</li>
+      <li><strong>Trends Tab:</strong> Full-screen vertical video feed for fast-paced Trends content.</li>
+      <li><strong>Channels / Community Tab:</strong> Browse channels, following lists, and community updates.</li>
+      <li><strong>Messages Tab:</strong> View your inbox of direct conversations and shared posts with friends.</li>
+      <li><strong>Profile Tab:</strong> View your profile, liked/saved posts, Share Profile button, and Settings.</li>
+    </ul>
+    <p>At the top of the Home screen, you will also find:</p>
+    <ul>
+      <li><strong>Search Icon:</strong> Opens the Search Overlay &amp; Casting Grid.</li>
+      <li><strong>Friends Icon (beside Notifications):</strong> Opens the Friends Hub (Make New Friends &amp; Friend Requests).</li>
+      <li><strong>Notifications Bell:</strong> Opens your recent activity and platform announcements.</li>
+    </ul>
+
+    <!-- 5. Home Circles -->
+    <h2>5. Home Screen &amp; Top Feature Circles (Complete Breakdown)</h2>
+    <p>The horizontal scrollable bar at the top of the Home screen contains:</p>
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr><th>Circle Name</th><th>Audience</th><th>What It Does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>You</strong></td><td>All Users</td><td>Opens your personal Profile screen. Long-press to preview your avatar.</td></tr>
+          <tr><td><strong>Hot Content</strong></td><td>Creators Only</td><td>Opens the Hot Content events &amp; creator competition portal.</td></tr>
+          <tr><td><strong>Job</strong></td><td>All Users</td><td>Opens the Job Portal for candidates and employers.</td></tr>
+          <tr><td><strong>Tickets Booking</strong></td><td>All Users</td><td>Opens ticket booking services (when enabled by administration).</td></tr>
+          <tr><td><strong>Film</strong></td><td>All Users</td><td>Opens the full-screen Films directory with search &amp; keyword chips.</td></tr>
+          <tr><td><strong>Offline Promotion</strong></td><td>Creators Only</td><td>Browse and request offline promotional slots.</td></tr>
+          <tr><td><strong>Star Creator</strong></td><td>All Users</td><td>View featured Star Creators on the platform.</td></tr>
+          <tr><td><strong>Followed Channels</strong></td><td>All Users</td><td>Quickly jump to any channel you follow or that is platform-featured.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 6. Reorder -->
+    <h2>6. Reordering Top Circles on the Home Page</h2>
+    <p>You can customize the exact order of the feature circles at the top of your Home screen:</p>
+    <ol>
+      <li><strong>Long-press</strong> any feature circle (such as <em>Job</em>, <em>Film</em>, or <em>Star Creator</em>) in the top horizontal bar.</li>
+      <li>The <strong>Reorder Circles</strong> modal will open, listing all available feature circles.</li>
+      <li>Tap the <strong>▲ (Up)</strong> or <strong>▼ (Down)</strong> button next to any circle to move it earlier or later in the bar.</li>
+      <li>Tap <strong>Reset</strong> at any time to restore the default order, or tap <strong>Done</strong> to save.</li>
+      <li>Your custom order is saved locally on your device and persists across app restarts.</li>
+    </ol>
+
+    <!-- 7. Films -->
+    <h2>7. The Films Circle &amp; Full-Screen Film Search</h2>
+    <ol>
+      <li>Tap the <strong>Film</strong> circle at the top of the Home screen.</li>
+      <li>The Films directory opens in <strong>full-screen mode</strong>, displaying active short films and premieres.</li>
+      <li>Use the <strong>Search bar</strong> at the top to type any film title, description keyword, genre, or language.</li>
+      <li>Tap any of the <strong>Matching Keyword Chips</strong> displayed below the search bar to instantly filter by that keyword.</li>
+      <li>Tap <strong>Watch Film / Open Link</strong> on any film card to view it.</li>
+      <li>Tap the refresh icon to reload the latest films, or tap <strong>X</strong> to close.</li>
+    </ol>
+
+    <!-- 8. Job Portal -->
+    <h2>8. Job Portal, Candidates &amp; Employers</h2>
+    <ul>
+      <li><strong>For Candidates:</strong> Browse active job listings, view role requirements, and submit applications directly from the Job Portal.</li>
+      <li><strong>For Employers:</strong> Post new job openings, review candidate applications, and manage recruitment status.</li>
+    </ul>
+
+    <!-- 9. Tickets -->
+    <h2>9. Ticket Booking, Discount Codes &amp; Offline Promotions</h2>
+    <ul>
+      <li><strong>Ticket Booking:</strong> When enabled, browse available events or services and submit booking requests.</li>
+      <li><strong>Discount Codes:</strong> View active promotional discount codes provided by the platform.</li>
+      <li><strong>Offline Promotions:</strong> Creators can view offline promotion packages and tap <strong>Request Offline Slot</strong> to apply.</li>
+    </ul>
+
+    <!-- 10. Hot Content -->
+    <h2>10. Hot Content Events &amp; Star Creators</h2>
+    <ul>
+      <li><strong>Hot Content:</strong> Creators can browse active Hot Content events, submit entries, and view event results.</li>
+      <li><strong>Star Creators:</strong> View curated Star Creators recognized on StarUnitiii.</li>
+    </ul>
+
+    <!-- 11. Search -->
+    <h2>11. Search Page, People, Channels &amp; Numeric Casting Search</h2>
+    <h3>11.1 Searching People &amp; Channels</h3>
+    <ol>
+      <li>Tap the <strong>Search</strong> icon on the Home screen.</li>
+      <li>Type a name, username, channel name, or keyword.</li>
+      <li>Instant suggestions appear grouped under <strong>CHANNELS</strong> and <strong>PEOPLE</strong>. Tap any result to open that channel or user profile.</li>
+    </ol>
+    <h3>11.2 Searching Casting Posts by Number</h3>
+    <ol>
+      <li>Before typing, the Search screen displays the <strong>Casting Grid</strong>, where every casting post has a serial number badge (<code>1</code>, <code>2</code>, <code>3</code>, etc.).</li>
+      <li>Type a casting number (for example, <code>1</code> or <code>#1</code>) into the search bar.</li>
+      <li>A dedicated <strong>CASTING</strong> suggestion card appears alongside Channels and People. Tap it to open that exact casting post immediately.</li>
+      <li>If you press Search/Submit with a number, only that specific casting post is displayed in the results list.</li>
+    </ol>
+    <h3>11.3 Casting Filters</h3>
+    <p>Use the filter pills above the Casting Grid to filter by <strong>Creative/Casting Page</strong>, <strong>Language</strong>, <strong>Gender</strong>, and <strong>Age Group</strong> (when an Artist casting page is selected).</p>
+
+    <!-- 12. Trends -->
+    <h2>12. Trends (Short-Form Vertical Video Feed)</h2>
+    <p>
+      The <strong>Trends</strong> tab delivers vertical, full-screen short videos. Swipe up or down to move between videos,
+      tap to pause/play, and use the side action buttons to like, comment, or share to friends.
+    </p>
+
+    <!-- 13. Post interactions -->
+    <h2>13. Post Interactions (Likes, Comments, Follow, Share)</h2>
+    <ul>
+      <li><strong>Like:</strong> Tap the heart icon on any Home Video, Poster, or Trends video.</li>
+      <li><strong>Comments:</strong> If enabled by the creator, tap the comment icon to read and post text comments.</li>
+      <li><strong>Follow / Following:</strong> Tap <strong>Follow</strong> on a channel card to subscribe to their updates. Note: Platform-mandated <em>force-followed</em> channels automatically hide the Follow/Following button because they are permanently followed.</li>
+    </ul>
+
+    <!-- 14. Share to friends -->
+    <h2>14. Share to Friends (Full-Screen Animated Flow) &amp; 30-Day Auto-Delete</h2>
+    <ol>
+      <li>Tap the <strong>Share</strong> icon on any post.</li>
+      <li>The <strong>Share to Friends</strong> screen opens in <strong>full-screen</strong> with a smooth scale-and-fade animation.</li>
+      <li>Use the search bar to filter your accepted friends by name or username.</li>
+      <li>Tap <strong>Send</strong> next to a friend. The post is delivered to their chat, a confirmation toast appears, and the Share to Friends screen <strong>automatically closes</strong>.</li>
+    </ol>
+    <div class="warn-box">
+      <p><strong>30-Day Auto-Delete Policy:</strong> All direct messages and shared posts in chats are automatically deleted <strong>30 days after being viewed</strong> to conserve storage.</p>
+    </div>
+
+    <!-- 15. Friends Hub -->
+    <h2>15. Friends Hub (Make New Friends &amp; Friend Requests)</h2>
+    <p>Tap the <strong>Friends</strong> icon (located beside the Notifications bell) to open the Friends Hub with two compartments:</p>
+    <ul>
+      <li><strong>Make new friends:</strong> Automatically lists all users on the platform when opened. Type any name or username in the search bar to filter the people list and tap a user to view their profile and send a friend request.</li>
+      <li><strong>Friend request:</strong> Lists all incoming friend requests. Tap <strong>Confirm</strong> to accept or <strong>Delete</strong> to decline.</li>
+    </ul>
+
+    <!-- 16. Profile & Deep Linking -->
+    <h2>16. Profile Page &amp; Share Profile Deep-Linking</h2>
+    <ul>
+      <li><strong>Profile Overview:</strong> View your avatar, bio, followers/following counts, and your liked or saved posts.</li>
+      <li><strong>Share Profile Button:</strong> Located beside the <strong>Settings</strong> button at the top-right of your Profile. Tapping <strong>Share</strong> opens your device's share sheet (WhatsApp, Email, SMS, etc.) with a public link (<code>https://api.unitiii.com/share/profile/&lt;your-id&gt;</code>).</li>
+      <li><strong>How Deep-Linking Works:</strong> When someone taps your shared link on WhatsApp or another app, it automatically opens StarUnitiii directly to your profile page. If StarUnitiii is not installed on their phone, it automatically redirects them to the Google Play Store.</li>
+    </ul>
+
+    <!-- 17. Creator Dashboard -->
+    <h2>17. Creator Dashboard &amp; Quick Actions</h2>
+    <p>From the Creator Dashboard, you can monitor your channel performance and access Quick Actions:</p>
+    <ul>
+      <li><strong>Home Video:</strong> Launch the video uploader pre-set for Home Videos.</li>
+      <li><strong>Poster:</strong> Launch the image/multi-image poster uploader.</li>
+      <li><strong>Trends:</strong> Launch the video uploader pre-set for Trends.</li>
+    </ul>
+
+    <!-- 18. Uploading -->
+    <h2>18. Uploading Home Videos, Posters &amp; Trends</h2>
+    <ol>
+      <li>Select <strong>Home Video</strong>, <strong>Poster</strong>, or <strong>Trends</strong> from Quick Actions.</li>
+      <li>Pick your video or image(s) from your device gallery.</li>
+      <li>Enter a clear <strong>Title</strong>, <strong>Description</strong>, and optional <strong>Hashtags</strong>.</li>
+      <li>If uploading a video, choose <strong>Home Video</strong> or <strong>Trends</strong> in the Video Type dropdown.</li>
+      <li>Configure <strong>Post Settings</strong> (such as <em>Allow Text Comments</em>).</li>
+      <li>Tap <strong>Publish</strong> and wait for the upload and processing to complete.</li>
+    </ol>
+
+    <!-- 19. Analytics -->
+    <h2>19. Post Settings, Analytics &amp; View Boosting</h2>
+    <ul>
+      <li><strong>Manage Posts:</strong> Edit title, description, hashtags, or comment settings, or delete a post.</li>
+      <li><strong>Analytics:</strong> Filter your posts by <em>All</em>, <em>Videos</em>, <em>Posters</em>, or <em>Trends</em> to inspect views and engagement.</li>
+      <li><strong>Boost Views:</strong> Watch a rewarded advertisement to add bonus views to your selected post.</li>
+    </ul>
+
+    <!-- 20. Recharge -->
+    <h2>20. Free Mobile Recharge Program</h2>
+    <p>
+      Creators who meet platform eligibility criteria can submit a Free Mobile Recharge request from the Creator Dashboard.
+      Track your application status (Pending, Approved, Rejected) directly in-app.
+    </p>
+
+    <!-- 21. Settings -->
+    <h2>21. Settings, User Manual, About &amp; Legal</h2>
+    <p>Open <strong>Settings</strong> from your Profile page to access:</p>
+    <ul>
+      <li><strong>User Manual &amp; About (Top Section):</strong> Opens this User Manual or the About StarUnitiii page in the in-app browser.</li>
+      <li><strong>Account:</strong> Manage profile details, password, and account deletion.</li>
+      <li><strong>Notifications:</strong> Toggle push notifications for likes, comments, followers, jobs, and announcements.</li>
+      <li><strong>Legal:</strong> View the Privacy Policy and Terms &amp; Conditions.</li>
+    </ul>
+
+    <!-- 22. Troubleshooting -->
+    <h2>22. Troubleshooting, Performance &amp; FAQ</h2>
+    <ul>
+      <li><strong>Video won't upload:</strong> Ensure you have a stable internet connection and that the file size is within limits (use the Video Compressor link if prompted).</li>
+      <li><strong>Shared link opens Play Store instead of App:</strong> Ensure StarUnitiii is installed and updated to the latest version.</li>
+      <li><strong>Messages disappeared:</strong> Viewed direct messages are automatically deleted after 30 days.</li>
+    </ul>
+
+    <!-- Footer -->
+    <div class="footer">
+      &copy; 2026 StarUnitiii. All rights reserved.
+    </div>
+  </div>
+</body>
 </html>
+
+
+
