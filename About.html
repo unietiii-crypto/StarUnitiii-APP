@@ -1,211 +1,370 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About - StarUnitiii</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6c5ce7;
-            --secondary: #a29bfe;
-            --bg-color: #0f172a;
-            --card-bg: rgba(30, 41, 59, 0.78);
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --border: rgba(255, 255, 255, 0.1);
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>About · StarUnitiii</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.75;
-            color: var(--text-main);
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-            margin: 0;
-            padding: 40px 20px;
-            min-height: 100vh;
-        }
+    :root {
+      --primary: #6c5ce7;
+      --primary-light: #a29bfe;
+      --bg-deep: #0f172a;
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      --card-bg: rgba(30, 41, 59, 0.78);
+      --text-main: #f8fafc;
+      --text-soft: #e2e8f0;
+      --text-muted: #94a3b8;
+      --border-light: rgba(255, 255, 255, 0.1);
+      --highlight-bg: rgba(108, 92, 231, 0.14);
+      --highlight-border: rgba(162, 155, 254, 0.35);
+      --warn-bg: rgba(239, 68, 68, 0.12);
+      --warn-border: rgba(239, 68, 68, 0.4);
+      --radius-card: 20px;
+      --radius-box: 14px;
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
 
-        .container {
-            max-width: 960px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 50px 56px;
-            border-radius: 20px;
-            border: 1px solid var(--border);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
+    html {
+      -webkit-text-size-adjust: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-        h1 {
-            font-size: 2.5em;
-            font-weight: 700;
-            text-align: center;
-            margin-top: 0;
-            margin-bottom: 10px;
-            background: linear-gradient(to right, #fff, #a29bfe);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      color: var(--text-main);
+      background: var(--bg-gradient);
+      margin: 0;
+      padding: 24px 16px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-        .subtitle {
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.95em;
-            margin-bottom: 35px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 20px;
-        }
+    /* ----- MAIN CARD CONTAINER (responsive) ----- */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 48px 52px;
+      border-radius: var(--radius-card);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      transition: padding 0.2s;
+    }
 
-        h2 {
-            font-size: 1.45em;
-            color: var(--secondary);
-            margin-top: 38px;
-            margin-bottom: 14px;
-            font-weight: 600;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-        }
+    /* ----- TYPOGRAPHY & SPACING ----- */
+    h1 {
+      font-size: clamp(1.9rem, 7vw, 2.6rem);
+      font-weight: 700;
+      text-align: center;
+      margin: 0 0 6px 0;
+      background: linear-gradient(to right, #fff, #a29bfe);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      word-break: break-word;
+    }
 
-        h3 {
-            font-size: 1.12em;
-            color: #e2e8f0;
-            margin-top: 20px;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin: 0 0 28px 0;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 20px;
+      letter-spacing: 0.3px;
+      font-weight: 400;
+    }
 
-        p, li {
-            color: #cbd5e1;
-            font-size: 0.98em;
-            margin-bottom: 11px;
-        }
+    h2 {
+      font-size: clamp(1.25rem, 5vw, 1.55rem);
+      color: var(--primary-light);
+      margin: 2.2rem 0 0.75rem 0;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 8px;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
 
-        ul {
-            padding-left: 24px;
-            margin-bottom: 18px;
-        }
+    h3 {
+      font-size: 1.08rem;
+      color: var(--text-soft);
+      margin: 1.6rem 0 0.5rem 0;
+      font-weight: 600;
+      line-height: 1.4;
+    }
 
-        .highlight-box {
-            background: rgba(108, 92, 231, 0.14);
-            border: 1px solid rgba(162, 155, 254, 0.35);
-            border-radius: 12px;
-            padding: 18px 22px;
-            margin: 22px 0;
-        }
+    p, li {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 0.75rem;
+      word-break: break-word;
+    }
 
-        .highlight-box p {
-            margin: 0;
-            color: #e0e7ff;
-        }
+    ul {
+      padding-left: 1.5rem;
+      margin-bottom: 1.2rem;
+      list-style-type: disc;
+    }
 
-        .warn-box {
-            background: rgba(239, 68, 68, 0.12);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            border-radius: 12px;
-            padding: 18px 22px;
-            margin: 22px 0;
-        }
+    li {
+      margin-bottom: 0.4rem;
+    }
 
-        .warn-box p {
-            margin: 0;
-            color: #fecaca;
-        }
+    strong {
+      color: #f1f5f9;
+      font-weight: 600;
+    }
 
-        .footer {
-            text-align: center;
-            margin-top: 48px;
-            padding-top: 24px;
-            border-top: 1px solid var(--border);
-            color: var(--text-muted);
-            font-size: 0.85em;
-        }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: #c7d2fe;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      word-break: break-word;
+      white-space: nowrap;
+    }
 
-        @media (max-width: 720px) {
-            .container {
-                padding: 28px 20px;
-            }
-            h1 {
-                font-size: 1.9em;
-            }
-        }
-    </style>
+    /* ----- BOXES (highlight & warning) ----- */
+    .highlight-box,
+    .warn-box {
+      border-radius: var(--radius-box);
+      padding: 20px 22px;
+      margin: 24px 0;
+      transition: padding 0.2s;
+    }
+
+    .highlight-box {
+      background: var(--highlight-bg);
+      border: 1px solid var(--highlight-border);
+    }
+
+    .highlight-box p {
+      margin: 0;
+      color: #e0e7ff;
+      font-size: 0.98rem;
+    }
+
+    .warn-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+    }
+
+    .warn-box p {
+      margin: 0;
+      color: #fecaca;
+      font-size: 0.98rem;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-light);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.2px;
+    }
+
+    /* ----- RESPONSIVE FIXES (especially for tables? there are no tables, but we keep it fluid) ----- */
+    img, video, iframe, svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ----- MOBILE BREAKPOINTS (no overflow) ----- */
+    @media (max-width: 720px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .container {
+        padding: 30px 20px;
+        border-radius: 16px;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+        margin-top: 1.8rem;
+      }
+
+      h3 {
+        font-size: 1.05rem;
+      }
+
+      p, li {
+        font-size: 0.95rem;
+      }
+
+      .highlight-box,
+      .warn-box {
+        padding: 16px 18px;
+      }
+
+      ul {
+        padding-left: 1.2rem;
+      }
+
+      code {
+        white-space: normal;
+        word-break: break-word;
+      }
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 12px 8px;
+      }
+
+      .container {
+        padding: 22px 16px;
+        border-radius: 14px;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      .highlight-box,
+      .warn-box {
+        padding: 14px 16px;
+      }
+
+      ul {
+        padding-left: 1.1rem;
+      }
+    }
+
+    /* ----- EXTRA SAFETY: prevent any horizontal overflow ----- */
+    .container,
+    .highlight-box,
+    .warn-box,
+    p,
+    li,
+    h1,
+    h2,
+    h3 {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+
+    /* Simulate a "table" fix: any element with table-ish behaviour */
+    .table-safe {
+      display: block;
+      width: 100%;
+      overflow-x: auto;
+    }
+  </style>
 </head>
-
 <body>
-    <div class="container">
-        <h1>About StarUnitiii</h1>
-        <div class="subtitle">Connect &bull; Create &bull; Discover &bull; Grow</div>
+  <div class="container">
+    <h1>About StarUnitiii</h1>
+    <div class="subtitle">Connect · Create · Discover · Grow</div>
 
-        <p>
-            <strong>StarUnitiii</strong> is a next-generation social video, talent discovery, and creator empowerment platform.
-            Built from the ground up for mobile audiences, independent filmmakers, digital creators, casting teams, and job seekers,
-            StarUnitiii brings entertainment and real-world opportunity together in one cohesive ecosystem.
-        </p>
+    <p>
+      <strong>StarUnitiii</strong> is a next-generation social video, talent discovery, and creator empowerment platform.
+      Built from the ground up for mobile audiences, independent filmmakers, digital creators, casting teams, and job seekers,
+      StarUnitiii brings entertainment and real-world opportunity together in one cohesive ecosystem.
+    </p>
 
-        <div class="highlight-box">
-            <p>
-                <strong>Our Mission:</strong> To give every creator a voice, every viewer a personalized entertainment experience,
-                and every aspiring talent a direct bridge to casting, films, and career opportunities.
-            </p>
-        </div>
-
-        <h2>1. Core Pillars of StarUnitiii</h2>
-        <h3>1.1 Multi-Format Video &amp; Visual Entertainment</h3>
-        <p>
-            Unlike single-format apps, StarUnitiii supports <strong>Home Videos</strong> (long-form storytelling, vlogs, tutorials, and shows),
-            <strong>Trends</strong> (fast-paced vertical short videos), <strong>Posters</strong> (single and multi-image visual updates),
-            and the dedicated full-screen <strong>Films</strong> directory for short films and premieres.
-        </p>
-
-        <h3>1.2 Talent &amp; Casting Discovery</h3>
-        <p>
-            StarUnitiii features an admin-curated <strong>Casting Grid</strong> accessible right from the Search screen.
-            Every casting entry is assigned a clear serial number, allowing users to search by number (e.g., <code>1</code> or <code>#1</code>)
-            or filter by Creative/Casting Page, Language, Gender, and Age Group.
-        </p>
-
-        <h3>1.3 Creator-First Studio &amp; Growth Tools</h3>
-        <ul>
-            <li><strong>Quick Actions:</strong> One-tap publishing for <em>Home Video</em>, <em>Poster</em>, and <em>Trends</em>.</li>
-            <li><strong>Analytics &amp; View Boost:</strong> Track post performance and boost views using rewarded ads.</li>
-            <li><strong>Hot Content &amp; Offline Promotions:</strong> Participate in platform-wide creator events and offline promotional campaigns.</li>
-            <li><strong>Free Mobile Recharge:</strong> Reward program for eligible active creators.</li>
-        </ul>
-
-        <h3>1.4 Social Connections &amp; Privacy-First Messaging</h3>
-        <ul>
-            <li><strong>Friends Hub:</strong> Discover new people in <em>Make new friends</em> and manage incoming requests in <em>Friend request</em>.</li>
-            <li><strong>Full-Screen Share to Friends:</strong> Share posts directly to accepted friends with smooth animations and instant delivery.</li>
-            <li><strong>30-Day Auto-Delete:</strong> Viewed direct messages automatically delete after 30 days to keep storage lean.</li>
-            <li><strong>Profile Deep-Linking:</strong> Share your profile link on WhatsApp or Email—tapping it opens your profile directly in the app or guides new users to Google Play.</li>
-        </ul>
-
-        <h3>1.5 Career &amp; Services Hub</h3>
-        <p>
-            Right from the customizable top circles on the Home screen (which users can reorder via long-press), StarUnitiii provides
-            access to the <strong>Job Portal</strong>, <strong>Tickets Booking</strong>, <strong>Discount Codes</strong>, and <strong>Star Creators</strong>.
-        </p>
-
-        <h2>2. Platform Disclaimer &amp; User Responsibility</h2>
-        <div class="warn-box">
-            <p>
-                <strong>Notice:</strong> All interactions, content uploads, casting applications, job applications, external links,
-                and services on StarUnitiii are used strictly at the user's own sole risk. The App Owner and the Company are not
-                responsible or liable for any problems, losses, or incidents that have happened in the past, present, or future.
-                Please review our <strong>Privacy Policy</strong> and <strong>Terms &amp; Conditions</strong> in Settings for full details.
-            </p>
-        </div>
-
-        <div class="footer">
-            &copy; 2026 StarUnitiii. All rights reserved.
-        </div>
+    <!-- Highlight box: mission -->
+    <div class="highlight-box">
+      <p>
+        <strong>Our Mission:</strong> To give every creator a voice, every viewer a personalized entertainment experience,
+        and every aspiring talent a direct bridge to casting, films, and career opportunities.
+      </p>
     </div>
-</body>
 
+    <h2>1. Core Pillars of StarUnitiii</h2>
+
+    <!-- Pillar 1.1 -->
+    <h3>1.1 Multi-Format Video &amp; Visual Entertainment</h3>
+    <p>
+      Unlike single-format apps, StarUnitiii supports <strong>Home Videos</strong> (long-form storytelling, vlogs, tutorials, and shows),
+      <strong>Trends</strong> (fast-paced vertical short videos), <strong>Posters</strong> (single and multi-image visual updates),
+      and the dedicated full-screen <strong>Films</strong> directory for short films and premieres.
+    </p>
+
+    <!-- Pillar 1.2 -->
+    <h3>1.2 Talent &amp; Casting Discovery</h3>
+    <p>
+      StarUnitiii features an admin-curated <strong>Casting Grid</strong> accessible right from the Search screen.
+      Every casting entry is assigned a clear serial number, allowing users to search by number (e.g., <code>1</code> or <code>#1</code>)
+      or filter by Creative/Casting Page, Language, Gender, and Age Group.
+    </p>
+
+    <!-- Pillar 1.3 -->
+    <h3>1.3 Creator-First Studio &amp; Growth Tools</h3>
+    <ul>
+      <li><strong>Quick Actions:</strong> One-tap publishing for <em>Home Video</em>, <em>Poster</em>, and <em>Trends</em>.</li>
+      <li><strong>Analytics &amp; View Boost:</strong> Track post performance and boost views using rewarded ads.</li>
+      <li><strong>Hot Content &amp; Offline Promotions:</strong> Participate in platform-wide creator events and offline promotional campaigns.</li>
+      <li><strong>Free Mobile Recharge:</strong> Reward program for eligible active creators.</li>
+    </ul>
+
+    <!-- Pillar 1.4 -->
+    <h3>1.4 Social Connections &amp; Privacy-First Messaging</h3>
+    <ul>
+      <li><strong>Friends Hub:</strong> Discover new people in <em>Make new friends</em> and manage incoming requests in <em>Friend request</em>.</li>
+      <li><strong>Full-Screen Share to Friends:</strong> Share posts directly to accepted friends with smooth animations and instant delivery.</li>
+      <li><strong>30-Day Auto-Delete:</strong> Viewed direct messages automatically delete after 30 days to keep storage lean.</li>
+      <li><strong>Profile Deep-Linking:</strong> Share your profile link on WhatsApp or Email—tapping it opens your profile directly in the app or guides new users to Google Play.</li>
+    </ul>
+
+    <!-- Pillar 1.5 -->
+    <h3>1.5 Career &amp; Services Hub</h3>
+    <p>
+      Right from the customizable top circles on the Home screen (which users can reorder via long-press), StarUnitiii provides
+      access to the <strong>Job Portal</strong>, <strong>Tickets Booking</strong>, <strong>Discount Codes</strong>, and <strong>Star Creators</strong>.
+    </p>
+
+    <h2>2. Platform Disclaimer &amp; User Responsibility</h2>
+
+    <!-- Warning box -->
+    <div class="warn-box">
+      <p>
+        <strong>Notice:</strong> All interactions, content uploads, casting applications, job applications, external links,
+        and services on StarUnitiii are used strictly at the user's own sole risk. The App Owner and the Company are not
+        responsible or liable for any problems, losses, or incidents that have happened in the past, present, or future.
+        Please review our <strong>Privacy Policy</strong> and <strong>Terms &amp; Conditions</strong> in Settings for full details.
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      &copy; 2026 StarUnitiii. All rights reserved.
+    </div>
+  </div>
+</body>
 </html>
